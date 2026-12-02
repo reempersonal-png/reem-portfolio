@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reem · User Happiness</title>
+<meta name="description" content="Reem — User Happiness at Entri. Post Sales and Play Store teams, plus the automations that keep students looked after.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, confident, people-first — a support pro who also builds tools
+   IDEA: a happiness "ticket board" — every section is a resolved case
+   PICTURE: a phone with a 5-star review being answered, beside a checklist card ticking itself off
+   COLOUR and TYPE: berry field, aubergine night, peach accent, blush support (no blue, green or gold); Sora + Inter
+   LAYOUT: full coral hero, two team cards, project grid, toolkit row, side project, contact band */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#150d11);--ink:light-dark(#1d1218,#f7edf1);--mute:light-dark(#5e4a54,#c0a9b4);
+  --coral:light-dark(#a3195b,#e0538f);--blush:light-dark(#fdf0f5,#1f1219);--sun:#ffb59a;--line:light-dark(#f1d9e4,#3d2732);
+  --card:light-dark(#ffffff,#1e141a);--deep:light-dark(#2a0f22,#12070e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:20px;line-height:1.25}
+p{margin:0}a{color:inherit}
+.band{padding:clamp(48px,6vw,96px) max(5vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lede{font-size:17px;color:var(--mute);max-width:62ch;margin-top:14px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--coral) 94%,transparent);backdrop-filter:blur(8px);color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,18px);flex-wrap:wrap}
+nav b{font-family:Sora;font-size:20px}
+nav .links{display:flex;gap:6px;flex-wrap:wrap}
+nav .links a{text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:500;font-size:15px}
+nav .links a:hover,nav .links a:focus-visible{background:rgba(255,255,255,.18);outline:none}
+
+/* hero */
+.hero{background:var(--coral);color:#fff;padding-top:clamp(32px,5vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6.2vw,72px);font-weight:800;letter-spacing:-.02em}
+.hero .role{font-size:19px;margin-top:18px;max-width:34ch;line-height:1.5}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.16);font-weight:500;font-size:15px}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--sun)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;background:#fff;color:#1c1917}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.art{position:relative;width:100%;max-width:470px;margin-inline:auto;padding:18px 0 30px}
+.portrait{margin:0;border-radius:32px;overflow:hidden;transform:rotate(2deg);box-shadow:0 30px 60px -28px rgba(70,5,35,.6);border:6px solid #fff;background:#ffb59a}
+.portrait img{display:block;width:100%;height:auto}
+.float{position:absolute;background:#fff;color:#1c1917;border-radius:20px;box-shadow:0 18px 40px -18px rgba(50,5,25,.5);padding:14px 16px;display:grid;gap:8px;font-size:14px}
+.float b{font-family:Sora;font-size:14.5px}
+.float span{display:flex;align-items:center;gap:8px}
+.check{left:-34px;top:38%;transform:rotate(-3deg)}
+.rating{right:-26px;top:14%;gap:4px}
+.rating .stars{gap:2px}.rating small{font-weight:600;font-size:13px}
+@media(prefers-reduced-motion:no-preference){.float{animation:bob 6s ease-in-out infinite}.rating{animation-delay:-3s}}
+@keyframes bob{50%{translate:0 -8px}}
+@media(max-width:600px){.check{left:-6px}.rating{right:-6px}.float{font-size:13px;padding:10px 12px}}
+
+/* teams */
+.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:36px}
+.team{background:var(--blush);border-radius:28px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:14px}
+.team .ic{width:56px;height:56px;border-radius:18px;background:var(--coral);display:grid;place-items:center}
+.team ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.team li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}
+.team li svg{margin-top:3px}
+
+
+/* results */
+.results{background:var(--deep);color:#f7edf1}
+.results .lede{color:#dcc3cf}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin-top:36px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:f}
+.flow li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:start;padding:18px;border-radius:20px;background:#3d1832;border:1px solid #5a2a4a}
+.flow li::before{counter-increment:f;content:counter(f);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--coral);color:#fff;font:800 20px Sora,sans-serif}
+.flow b{display:block;font-family:Sora;font-size:17px;color:#fff}
+.flow span{color:#dcc3cf;font-size:15px}
+.hi{border-radius:28px;background:var(--sun);color:#1c1917;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.hi .big{font:800 clamp(56px,8vw,96px)/1 Sora,sans-serif;letter-spacing:-.03em}
+.hi .cap{font-weight:600;font-size:17px}
+.hi p{font-size:15.5px;color:#5a2a3a}
+.hi svg{position:absolute;right:-24px;bottom:-24px;opacity:.18}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.kpis div{background:rgba(255,255,255,.55);border-radius:14px;padding:10px 12px}
+.kpis b{display:block;font:800 22px Sora,sans-serif}.kpis small{font-size:13px}
+.groups{margin-top:22px;border-radius:28px;background:#3d1832;border:1px solid #5a2a4a;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center}
+.groups h3{color:#fff;font-size:24px}.groups p{color:#dcc3cf;margin-top:8px}
+.groups ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.groups li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;color:#f2e1e8}
+@media(max-width:860px){.rgrid,.groups{grid-template-columns:minmax(0,1fr)}}
+
+
+/* learning */
+.learn{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.badge{border-radius:28px;background:var(--coral);color:#fff;padding:clamp(24px,3vw,36px);display:grid;gap:14px}
+.badge .now{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;background:rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;width:max-content}
+.badge .now i{width:9px;height:9px;border-radius:50%;background:var(--sun)}
+.badge h3{font-size:clamp(26px,3vw,34px)}
+.badge p{color:#ffe3ee}
+@media(max-width:760px){.learn{grid-template-columns:minmax(0,1fr)}}
+
+/* projects */
+.alt{background:var(--blush)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .25s ease,box-shadow .25s ease}
+.proj:hover{transform:translateY(-4px);box-shadow:0 14px 34px -18px rgba(110,15,60,.35)}
+.proj .meta{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--coral) 14%,transparent);color:var(--coral)}
+.chip.live{background:color-mix(in srgb,#ff8a65 20%,transparent);color:light-dark(#a3402a,#ffb59a)}
+.chip.wip{background:color-mix(in srgb,var(--sun) 30%,transparent);color:light-dark(#8a3a1c,#ffc9b3)}
+.proj p{color:var(--mute);font-size:15.5px}
+.proj .how{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--mute)}
+.proj .how b{color:var(--ink);font-weight:600}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.filters button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+/* approach */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.step{padding:22px;border-radius:22px;border:1px solid var(--line)}
+.step .n{font-family:Sora;font-weight:800;font-size:30px;color:var(--coral)}
+.step p{color:var(--mute);font-size:15px;margin-top:6px}
+
+/* toolkit */
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.tool{padding:12px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:500}
+
+/* side project */
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.browser{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 24px 50px -30px rgba(0,0,0,.4)}
+.browser .bar{display:flex;gap:6px;padding:12px 14px;background:var(--blush);align-items:center}
+.browser .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.browser .bar span{margin-left:10px;font-size:13px;color:var(--mute)}
+.browser .body{padding:22px;display:grid;gap:14px}
+.rev{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
+.rev .thumb{height:64px;border-radius:14px;background:linear-gradient(135deg,#ffb59a,var(--coral))}
+.rev .l{height:10px;border-radius:6px;background:var(--line);margin:6px 0}
+
+/* contact */
+.contact{background:var(--deep);color:#f7edf1}
+.contact .wrap{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.contact p{color:#dcc3cf;margin-top:12px;max-width:52ch}
+.contact .btn{background:var(--coral);color:#fff}
+footer{background:var(--deep);color:#a88a99;font-size:14px;padding:0 max(5vw,18px) 34px}
+footer .wrap{border-top:1px solid #44203a;padding-top:20px}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.proj{transition:none}html{scroll-behavior:auto}}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero .wrap,.side{grid-template-columns:minmax(0,1fr)}.teams{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid,.steps{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#ff8a65"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#a3195b"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<nav aria-label="Main">
+  <div class="wrap">
+    <b>Reem</b>
+    <div class="links">
+      <a href="#teams">Teams</a><a href="#results">Results</a><a href="#work">Projects</a><a href="#approach">Approach</a><a href="#toolkit">Toolkit</a><a href="#learning">Learning</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>Hi, I'm Reem.<br>I keep learners happy.</h1>
+      <p class="role">User Happiness at Entri — working across the Post Sales and Play Store teams, celebrating every exam result with our learners, running in-app campaigns, carrying learner needs to Product &amp; Engineering, and building the automations that let a small team look after every learner.</p>
+      <div class="tags">
+        <span class="pill"><i></i>Post Sales</span>
+        <span class="pill"><i></i>Play Store</span>
+        <span class="pill"><i></i>Results &amp; testimonials</span>
+        <span class="pill"><i></i>Discussion groups</span>
+        <span class="pill"><i></i>In-app campaigns</span>
+        <span class="pill"><i></i>Voice of the learner</span>
+        <span class="pill"><i></i>Studying digital marketing</span>
+        <span class="pill"><i></i>Process automation</span>
+      </div>
+      <div class="cta">
+        <a class="btn" href="#work">See my work</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="art">
+      <figure class="portrait">
+        <img src="reem.jpg" width="840" height="1120" alt="Illustrated portrait of Reem, featured in Legends at Entri">
+      </figure>
+      <div class="float check" aria-hidden="true">
+        <b>Post-sale check</b>
+        <span><svg width="18" height="18" viewBox="0 0 24 24"><use href="#tick"/></svg>Payment captured</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24"><use href="#tick"/></svg>Course unlocked</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24"><use href="#tick"/></svg>EMI advisory sent</span>
+      </div>
+      <div class="float rating" aria-hidden="true">
+        <span class="stars"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#star"/></svg><svg width="18" height="18" viewBox="0 0 24 24"><use href="#star"/></svg><svg width="18" height="18" viewBox="0 0 24 24"><use href="#star"/></svg><svg width="18" height="18" viewBox="0 0 24 24"><use href="#star"/></svg><svg width="18" height="18" viewBox="0 0 24 24"><use href="#star"/></svg></span>
+        <small>Play Store reviews, answered</small>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="teams" class="band">
+  <div class="wrap">
+    <h2 class="reveal">Two teams, one goal: students who feel looked after</h2>
+    <p class="lede reveal">I split my time between the moment a student pays and the moment they tell the world what they think. Both are where trust is won or lost.</p>
+    <div class="teams">
+      <article class="team reveal">
+        <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg></div>
+        <h3>Post Sales</h3>
+        <p style="color:var(--mute)">Making sure every purchase is complete, transparent and unlocked — before the student has to ask.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24"><use href="#tick"/></svg><span>Verify that EMI advisory and policy guidelines reached every EMI buyer, with the correct due date</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24"><use href="#tick"/></svg><span>Follow up on payments until the course is actually unlocked, coordinating with Sales Ops and the EMI team</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24"><use href="#tick"/></svg><span>Run post-sales confirmation calls across Malayalam and other regions</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24"><use href="#tick"/></svg><span>Handle course hold, rejoin and refund requests with a clear, verified trail</span></li>
+        </ul>
+      </article>
+      <article class="team reveal">
+        <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></div>
+        <h3>Play Store</h3>
+        <p style="color:var(--mute)">Protecting and growing the Entri app's rating by listening to every review.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24"><use href="#tick"/></svg><span>Read and respond to Google Play reviews through Play Console</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24"><use href="#tick"/></svg><span>Turn app bugs spotted in reviews into clear reports for the tech team</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24"><use href="#tick"/></svg><span>Close the loop with unhappy learners so a 1-star moment becomes a fixed problem</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24"><use href="#tick"/></svg><span>Work to lift a rating that has stood at 4.9 stars</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section id="results" class="band results">
+  <div class="wrap">
+    <h2 class="reveal">When results come out, we celebrate — and listen</h2>
+    <p class="lede reveal">Every exam result is a moment to reconnect. I reach out to learners who cleared their exams to celebrate with them, capture their stories and turn that happiness into feedback that improves the course and the app.</p>
+    <div class="rgrid">
+      <ol class="flow reveal">
+        <li><div><b>Results announced</b><span>Track selections across batches and categories as soon as results are out.</span></div></li>
+        <li><div><b>Congratulate every achiever</b><span>Personal calls to successful learners — the most rewarding part of the job.</span></div></li>
+        <li><div><b>Collect testimonials &amp; feedback</b><span>Real success stories for the brand, honest feedback for the course teams.</span></div></li>
+        <li><div><b>Invite a Play Store rating</b><span>Happy learners are asked to share their experience, lifting the app's rating where it counts.</span></div></li>
+      </ol>
+      <div class="hi reveal" id="hi">
+        <svg width="220" height="220" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#1c1917"/></svg>
+        <div class="cap">Success rate</div>
+        <div class="big" id="rate">Every win</div>
+        <p id="rateTxt">celebrated, recorded and shared — success stories are kept front and centre in everything the team does.</p>
+        <div class="kpis" id="kpis" hidden></div>
+      </div>
+    </div>
+    <div class="groups reveal">
+      <div>
+        <h3>Discussion groups</h3>
+        <p>I manage learner discussion groups, so they stay helpful, friendly and on topic.</p>
+      </div>
+      <ul>
+        <li><svg width="18" height="18" viewBox="0 0 24 24"><use href="#tick"/></svg><span>Answer and route student questions quickly — nothing left unanswered</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24"><use href="#tick"/></svg><span>Share results, success stories and important updates with the community</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24"><use href="#tick"/></svg><span>Spot recurring concerns early and pass them to the right team</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="band alt">
+  <div class="wrap">
+    <h2 class="reveal">Things I've built</h2>
+    <p class="lede reveal">Most of my projects started as a repetitive task someone on the team was doing by hand. I turn them into sheets, scripts and Slack bots that do the checking, so people can do the caring.</p>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="post" aria-pressed="false">Post Sales</button>
+      <button type="button" data-f="insight" aria-pressed="false">Dashboards &amp; insight</button>
+      <button type="button" data-f="community" aria-pressed="false">Community</button>
+      <button type="button" data-f="product" aria-pressed="false">Product</button>
+      <button type="button" data-f="engage" aria-pressed="false">Engagement</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="approach" class="band">
+  <div class="wrap">
+    <h2 class="reveal">How I work</h2>
+    <div class="steps">
+      <div class="step reveal"><div class="n">Listen</div><p>Start from what students and teammates actually say — reviews, chats, call notes, Slack threads.</p></div>
+      <div class="step reveal"><div class="n">Spot</div><p>Find the check that gets repeated every day, or the issue that keeps coming back.</p></div>
+      <div class="step reveal"><div class="n">Automate</div><p>Build the simplest tool that removes the busywork: a sheet, a script, a bot.</p></div>
+      <div class="step reveal"><div class="n">Close</div><p>Keep a human on the final call, and loop back to the student until it's solved.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="toolkit" class="band alt">
+  <div class="wrap">
+    <h2 class="reveal">Toolkit</h2>
+    <div class="tools reveal">
+      <span class="tool">Google Apps Script</span><span class="tool">Google Sheets</span><span class="tool">Apps Script web apps</span>
+      <span class="tool">Slack bots &amp; workflows</span><span class="tool">Claude in Slack</span><span class="tool">Google Play Console</span>
+      <span class="tool">MoEngage</span><span class="tool">Digital marketing (studying)</span><span class="tool">Freshchat</span><span class="tool">Gmail automation</span><span class="tool">HTML &amp; CSS</span><span class="tool">GitHub Pages</span>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap side">
+    <div class="reveal">
+      <h2>On the side: BuyerGuideIndia</h2>
+      <p class="lede">My own product-review website, hosted on GitHub, where I write honest buying guides for Indian shoppers — promoted through its Instagram, @buyerguideindia.</p>
+      <div class="cta"><a class="btn" style="background:var(--coral);color:#fff" href="https://reempersonal-png.github.io/buyerguideindia-site/">Visit the site</a></div>
+    </div>
+    <div class="browser reveal" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i><span>buyerguideindia</span></div>
+      <div class="body">
+        <div class="rev"><div class="thumb"></div><div><div class="l" style="width:70%"></div><div class="l" style="width:92%"></div><div class="l" style="width:50%"></div></div></div>
+        <div class="rev"><div class="thumb" style="background:linear-gradient(135deg,#a3195b,#ff8fb1)"></div><div><div class="l" style="width:60%"></div><div class="l" style="width:85%"></div><div class="l" style="width:40%"></div></div></div>
+        <div class="rev"><div class="thumb" style="background:linear-gradient(135deg,#ffd1dc,#ff8a65)"></div><div><div class="l" style="width:75%"></div><div class="l" style="width:88%"></div><div class="l" style="width:55%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="learning" class="band">
+  <div class="wrap learn">
+    <div class="reveal">
+      <h2>Now learning: digital marketing</h2>
+      <p class="lede">I'm currently studying digital marketing, building on what I already do every day — running in-app campaigns on MoEngage, looking after the app's Play Store reputation, collecting learner testimonials, and growing my own review site on Instagram.</p>
+    </div>
+    <div class="badge reveal">
+      <span class="now"><i></i>In progress</span>
+      <h3>Digital Marketing</h3>
+      <p>Turning hands-on campaign and community experience into a full marketing skill set.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="band contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's make users happier.</h2>
+      <p>Happy to talk about customer experience, post-sales operations, app-store reputation, or turning a manual team process into a smooth automated one.</p>
+    </div>
+    <a class="btn" href="https://www.linkedin.com/">Connect on LinkedIn</a>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Reem · Built with HTML, CSS and a lot of care.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=[
+ {t:'Voice of the learner to Product & Engineering',f:'product',s:'live',d:'I turn what learners ask for into clear requirements for the Product and Engineering team, and follow up until the change is actually built and shipped.',h:'Needs gathered from Play Store reviews, calls, chats and discussion groups, then tracked through to release.'},
+ {t:'In-app campaigns on MoEngage',f:'engage',s:'live',d:'Plan and run campaigns inside the Entri app with MoEngage, so the right message reaches the right learners at the right time.',h:'MoEngage campaigns, set up and launched from the platform.'},
+ {t:'EMI Advisory Bot',f:'post',s:'live',d:'Checks every new EMI purchase in the post-sales sheet to confirm the sales executive shared the EMI advisory and policy guidelines — and that the message states the right due date for that EMI partner.',h:'Apps Script + Slack. Writes to its own column, tags the executive in the payment thread when something is missing, and re-checks later. Rolled out to a second regional team.'},
+ {t:'Unlock follow-up',f:'post',s:'live',d:'Watches sales payment threads and flags payments that were captured but not yet unlocked, so no student is left waiting for course access.',h:'Claude in Slack. Checks every few hours, tags Sales Ops, keeps following up until unlocked, and waits 24 hours when another team is mid-update.'},
+ {t:'Missing-entry reminders',f:'post',s:'live',d:'Compares yesterday’s payment posts with the post-sales sheet and reminds the team about any number that hasn’t been added yet.',h:'Slack reminder with category rules, so test-prep categories that don’t need checking are skipped.'},
+ {t:'UH Live Master Data & Dashboard',f:'insight',s:'live',d:'One master sheet that combines student concerns from every region and category, classified into main concern, specific concern and refund reason.',h:'Apps Script web-app dashboard. Status pulled straight from Slack threads (Resolved / In progress / Pending); weekly reports to category leads, sent as the User Happiness Team.'},
+ {t:'Hold / Rejoin dashboard',f:'insight',s:'live',d:'A dedicated dashboard for course hold and rejoin requests.',h:'Requests arriving by email land on the dashboard automatically; the team verifies the student and replies from one place.'},
+ {t:'Feedback-call reports',f:'insight',s:'live',d:'Daily counts and a weekly report of feedback calls across Banking, SSC, Technical, Teaching and KPSC batches — connected, not connected and what students said.',h:'Google Sheets + scheduled email, highlighting students who asked for a refund earlier.'},
+ {t:'Forum watch',f:'community',s:'live',d:'Keeps an eye on student questions posted to the Entri Forum’s Malayalam channel so none go unanswered.',h:'Slack DM every two hours listing posts not yet marked handled with a green tick.'},
+ {t:'Student history lookup',f:'insight',s:'wip',d:'Type in a phone number and see who the student is, their course, and every time and reason they reached out.',h:'Linking Freshchat, feedback-call sheets and the Slack-fed master sheet. Resolved chats get classified into the same concern types as the dashboard.'}
+];
+const SUCCESS={rate:'',note:'',kpis:[]}; // fill in: rate:'92%', kpis:[{v:'500+',l:'Achievers called'}]
+if(SUCCESS.rate){document.getElementById('rate').textContent=SUCCESS.rate;if(SUCCESS.note)document.getElementById('rateTxt').textContent=SUCCESS.note}
+if(SUCCESS.kpis.length){const k=document.getElementById('kpis');k.hidden=false;k.innerHTML=SUCCESS.kpis.map(x=>`<div><b>${esc(x.v)}</b><small>${esc(x.l)}</small></div>`).join('')}
+const L={product:'Product',engage:'Engagement',post:'Post Sales',insight:'Insight',community:'Community'};
+const g=document.getElementById('grid');
+const render=f=>{g.innerHTML=P.filter(p=>f==='all'||p.f===f).map(p=>`<article class="proj"><div class="meta"><span class="chip">${L[p.f]}</span><span class="chip ${p.s}">${p.s==='live'?'In use':'In progress'}</span></div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="how"><b>How:</b> ${esc(p.h)}</div></article>`).join('')};
+render('all');
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.f)}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
